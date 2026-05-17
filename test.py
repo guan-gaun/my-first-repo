@@ -1,0 +1,475 @@
+#%方法  Format方法  f-string方法
+'''
+classmates=['Machael','Bob','Tracy']
+classmates.append('Adam')
+classmates.insert(0,'Jack')
+classmates[2]='Jenny'
+print(classmates)
+L=[123,'Apple',True]
+s=['python','java',['asp','php'],'scheme']
+print(len(s),len(L))
+L=[]
+print(len(L))
+tuple与list
+tuble用小括号（）而list要用中括号【】
+L=[
+    ['Apple','Google','Microsoft'],
+    ['Java','Python','Ruby','PHP'],
+    ['Adam','Bart','Bob']
+]
+print(L[0][0])
+print(L[1][1])
+print(L[2][2])
+age = 20
+if age >= 18:
+    print('你的年龄是',age)
+    print('Adult')
+age = 12
+print('Your Age is %s' % age)
+if age >= 18:
+    print('adult')
+elif age>=6:
+    print('teenager')
+else:
+    print('kid')
+s = input('birth=')
+birth = int(s)
+if birth <= 2000:
+    print('00前')
+else:
+    print('00后')
+input返回类型为str,不能直接与整形数据做比较
+height = 1.75
+weight = 80.5
+bmi = weight / height ** 2
+if bmi < 18.5:
+    print('过轻')
+elif bmi < 25:
+    print('正常')
+elif bmi < 28:
+    print('过重')
+elif bmi < 32:
+    print('肥胖')
+else:
+    print('严重肥胖')
+score = 'B'
+if score == 'A':
+    print('A')
+elif score == 'B':
+    print('B')
+elif score == 'c':
+    print('C')
+else:
+    print('invalid score.')
+score = 'B'
+match score:
+    case 'A':
+        print('A')
+    case 'B':
+        print('B')
+    case 'C':
+        print('C')
+    case _:#_表示匹配到其他情况
+        print('invalid score.')
+match语句除了可以匹配简单的单个值外，还可以匹配多个值、匹配一
+定范围，并且把匹配后的值绑定到变量：
+age = 15
+match age:
+    case x if x <= 10:
+        print(f'< 10 years old: {x}')
+    case 10:
+        print('10 years old')
+    case 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18:
+        print('11~18 years old.')
+    case 19:
+        print('19 year old.')
+    case _:
+        print('not sure.')
+在上面这个示例中，第一个case x if x < 10表示当age < 10成立
+时匹配，且赋值给变量x，第二个case 10仅匹配单个值，第三个case
+11|12|...|18能匹配多个值，用|分隔。
+匹配列表
+match语句还可以匹配列表，功能非常强大。
+
+我们假设用户输入了一个命令，用args = ['gcc', 'hello.c']存储，
+下面的代码演示了如何用match匹配来解析这个列表：
+args = ['gcc','hello.c','world.c']
+#args = ['gcc']
+#args = ['clean']
+match args:
+    case ['gcc']:
+        print('gcc: missing source file(s).')
+    case ['gcc', file1, *files]:
+        print('gcc complie: '+ file1 + ',' + ','.join(files))
+    case ['clean']:
+        print('clean')
+    case _:
+        print('invalid command.')
+第一个case ['gcc']表示列表仅有'gcc'一个字符串，没有指定文件名，
+报错；
+第二个case ['gcc', file1, *files]表示列表第一个字符串是'gcc'
+，第二个字符串绑定到变量file1，后面的任意个字符串绑定到*files
+（符号*的作用将在函数的参数中讲解），它实际上表示至少指定一个文件；
+第三个case ['clean']表示列表仅有'clean'一个字符串；
+最后一个case _表示其他所有情况。
+可见，match语句的匹配规则非常灵活，可以写出非常简洁的代码。'''
+# 这是单行注释
+'''
+这是多行注释
+可以写好多行
+'''
+'''
+# 合法变量
+name='小明'
+age=18
+height=1.75
+is_student=True
+print(name)
+print(age)
+print(height)
+print(is_student)
+'''
+'''
+a=b=c=100##多变量赋同值
+x,y,z=10,20,30#一行多变量赋值
+m=5
+n=8
+m,n=n,m
+print(m,n)
+'''
+'''
+name='关关'
+sex='男'
+telephone=13633185129
+grade=100
+print(name)
+print(sex)
+print(telephone)
+print(grade)
+'''
+'''
+# 整型int
+num1=20
+# 浮点float
+num2=3.14
+# 字符串str
+s='Python入门'
+# 布尔bool
+flag1=True
+flag2=False
+# 空值None
+n=None
+#查看类型type()
+print(type(num1))
+print(type(num2))
+print(type(s))
+print(type(flag1))
+print(type(flag2))
+print(type(n))
+'''
+'''
+a='18'
+age=int(a)
+print(age,type(age))
+'''
+'''
+b='3.14'
+pi=float(b)
+print(pi,type(pi))
+'''
+'''
+c=666
+s_c=str(c)
+print(s_c,type(s_c))
+'''
+'''
+num1=18
+num2=3.14
+s='wangqiang'
+print(num1)
+print(num2)
+print(s)
+'''
+'''
+print('我正在学Python')
+'''
+'''
+print('姓名：','关关','年龄：','21')
+'''
+'''
+name=input('请输入您的名字：')
+print('你好，',name)
+'''
+'''
+age=int(input('请输入您的年龄：'))
+print('明年年龄：',age+1)
+'''
+'''
+name=input('请输入您的姓名：')
+age=int(input('请输入您的年龄：'))
+print(f'我的名字是{name},今年{age}岁')
+'''
+'''
+a=int(input('请输入第一个数：'))
+b=int(input('请输入第二个数：'))
+print('两数之和为',a+b)
+print('两数之差为',a-b)
+'''
+'''
+num1=18
+num2=3.14
+s='wangqiang'
+print(type(num1))
+print(type(num2))
+print(type(s))
+'''
+'''
+age=18
+if age>=18:
+    print('你已成年，可以进入')
+print('程序结束')
+'''
+'''
+age=18
+if age>=18:
+    print('你已成年，可以进入')
+else:
+    print('未成年')
+'''
+'''
+score=int(input('请输入您的分数：'))
+if score>=90:
+    print('等级A（优秀）')
+elif score>=80:
+    print('等级B（良好）')
+elif score>=60:
+    print('等级C（及格）')
+else:
+    print('不及格')
+'''
+'''
+age=int(input('请输入你的年龄：'))
+if age>=18:
+    has_license=input('你是否有驾照？（是/否）')
+    if has_license=='是':
+        print('可以开车上路')
+    else:
+        print('成年了但没驾照，不允许上路')
+else:
+    print('未成年，不允许上路')
+'''
+'''
+year=int(input('请输入一个年份：'))
+if year%4==0:
+    if year%100==0 and year%400!=0:
+        print('否')
+    elif year%100==0 and year%400==0:
+        print('是')
+    else:
+        print('是')
+else:
+    print('否')
+'''
+'''
+year=int(input('请输入年份：'))
+if(year%4==0 and year%100!=0 or year%400==0):
+    print('是闰年')
+else:
+    print('不是闰年')
+'''
+'''
+i=1
+while i<=5:
+    print(i)
+    i+=1
+'''
+'''
+i=1
+sum=0
+while i<=100:
+    sum+=i
+    i+=1
+print(sum)
+'''
+'''
+password='123456'
+while True:
+    input_pwd=input('请输入密码：')
+    if input_pwd==password:
+        print('密码正确，登陆成功')
+        break
+    else:
+        print('密码错误，请输入密码：')
+'''
+'''
+i=1
+while i<=100:
+    while i % 2 == 0:
+        print(i)
+        break
+    i+=1
+'''
+'''
+i=1
+while i<=100:
+    if i%2==0:
+        print(i)
+    i+=1
+'''
+'''
+for i in range(1,6):
+    print(i)
+'''
+'''
+for i in range(0,11,2):
+    print(i)
+'''
+'''
+test='Python入门'
+for char in test:
+    print(f'当前字符为{char}')
+'''
+'''
+sum=0
+for i in range(1,101):
+    sum+=i
+print(sum)
+'''
+'''
+total=0
+for i in range(1,101):
+    total+=i
+print(f'1-100的累加和为{total}')
+'''
+'''
+for i in range(1,10):
+    for j in range(1,i+1):
+        print(f'{j}*{i}={j*i}',end='\t')#\t表示不换行，用制表符分隔
+    print()
+'''
+'''
+for i in range(1,10):
+    for j in range(1,i+1):
+        print(f'{j}*{i}={i*j}',end='\t')
+    print()
+'''
+'''
+for i in range(1,101):
+    if i%3==0:
+        print(i)
+'''
+'''
+import random
+target=random.randint(1,10)#生成1-10的随机数
+print('猜字数游戏：猜1-10之间的数字，猜对就结束！')
+while True:
+    guess=int(input('请输入数字：'))
+    if guess==target:
+        print(f'恭喜你答对了！答案就是{target}')
+        break
+    elif guess<target:
+        print('小了')
+    elif guess>target:
+        print('大了')
+'''
+'''
+import random
+target=random.randint(1,10)
+while True:
+    guess = int(input('输字'))
+    if guess==target:
+        print(f'猜对了，答案就是{target}')
+        break
+    elif guess<target:
+        print('小了')
+    elif guess>target:
+        print('大了')
+'''
+'''
+for i in range(1,11):
+    if i==5:
+        continue
+    print(f'{i}',end=' ')
+    i+=1
+'''
+'''
+num=int(input('请输入一个正整数：'))
+if num<=1:
+    print(f'{num}不是质数')
+else:
+    for i in range(2,num):
+        if num%i==0:
+            print(f'{num}bu是质数')
+            break
+    else:
+        print(f'{num}是质数')
+'''
+'''
+num=int(input('数字：'))
+if num<=1:
+    print(f'{num}不是质数')
+else:
+    for i in range(2,num):
+        if num%i==0:
+            print(f'{num}不是质数')
+            break
+    else:
+        print(f'{num}是质数')
+'''
+'''
+a=int(input('请输入数字a:'))#简易计算机
+b=int(input('请输入数字b:'))
+c=input('请输入运算符:')
+if c=='+':
+    print(f'{a}+{b}={a+b}')
+elif c=='-':
+    print(f'{a}-{b}={a-b}')
+elif c=='*':
+    print(f'{a}*{b}={a*b}')
+elif c=='/':
+    print(f'{a}/{b}={a/b}')
+'''
+'''
+fruit=['苹果','香蕉','橙子','芒果']
+# print(fruit[0])
+# print(fruit[-1])
+# print(fruit[1:3])#切片操作： list[start:end:step] （左闭右开）
+print(fruit[::2])
+'''
+'''
+# - 核心知识点：- 增加： append() 、 insert() 、 extend()
+# - 删除： pop() 、 remove() 、 del
+# - 修改：直接赋值  list[index] = new_value
+# - 查询： index() 、 count()
+fruit=[]
+fruit.append('葡葡')
+fruit.append('葡萄')
+fruit.insert(1,'草莓')
+fruit.extend(['西瓜','梨'])
+print(fruit)
+print('删除之后')
+# fruit.pop()   删除最后一个元素
+# fruit.pop(1)  删除指定位置的元素
+# fruit.remove('西瓜')删除指定元素
+# del fruit[0]  删除索引为0的元素
+print('改变之后')
+# fruit[0]='榴莲' 直接赋值
+print(fruit)
+# 查 index()  count()
+print(fruit.index('梨'))
+print(fruit.count('草莓'))
+
+#增：append列表加元素   list.append('元素')
+# insert在指定位置插入元素  list.insert(x,'元素')
+# extend合并列表          list.extend(['元素一','元素二',.....])
+'''
+'''
+nums=[165,98,37,49,55,69,91]
+print('最大值',max(nums))
+print('最小值',min(nums))
+print('平均值',sum(nums)/len(nums))#len()列表长度
+'''
+nums=[165,98,37,49,55,69,91]
+# for index,value in enumerate(nums):
+#     print(f'索引{index}:{value}')
+print(list(enumerate))
