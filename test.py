@@ -1,4 +1,3 @@
-#%方法  Format方法  f-string方法
 '''
 classmates=['Machael','Bob','Tracy']
 classmates.append('Adam')
@@ -12,6 +11,8 @@ L=[]
 print(len(L))
 tuple与list
 tuble用小括号（）而list要用中括号【】
+'''
+'''
 L=[
     ['Apple','Google','Microsoft'],
     ['Java','Python','Ruby','PHP'],
@@ -39,6 +40,8 @@ if birth <= 2000:
 else:
     print('00后')
 input返回类型为str,不能直接与整形数据做比较
+'''
+'''
 height = 1.75
 weight = 80.5
 bmi = weight / height ** 2
@@ -73,6 +76,8 @@ match score:
         print('invalid score.')
 match语句除了可以匹配简单的单个值外，还可以匹配多个值、匹配一
 定范围，并且把匹配后的值绑定到变量：
+'''
+'''
 age = 15
 match age:
     case x if x <= 10:
@@ -112,7 +117,8 @@ match args:
 （符号*的作用将在函数的参数中讲解），它实际上表示至少指定一个文件；
 第三个case ['clean']表示列表仅有'clean'一个字符串；
 最后一个case _表示其他所有情况。
-可见，match语句的匹配规则非常灵活，可以写出非常简洁的代码。'''
+可见，match语句的匹配规则非常灵活，可以写出非常简洁的代码。
+'''
 # 这是单行注释
 '''
 这是多行注释
@@ -469,7 +475,212 @@ print('最大值',max(nums))
 print('最小值',min(nums))
 print('平均值',sum(nums)/len(nums))#len()列表长度
 '''
+'''
 nums=[165,98,37,49,55,69,91]
-# for index,value in enumerate(nums):
-#     print(f'索引{index}:{value}')
-print(list(enumerate))
+for index,value in enumerate(nums):
+    print(f'索引{index}:{value}')
+'''
+'''
+colors=('红','绿','蓝')
+single=(5,)
+# print(colors[0])
+# print(colors[1:])
+# colors[0]='紫'
+'''
+'''
+def get_user_info():
+    return '张三',18,'男'
+name,age,gender=get_user_info()
+print(name,age,gender)
+'''
+'''
+student={
+    'name': '小明',
+    'age': 18,
+    'gender': '男',
+    'score': {'语文': 90,'数学': 95}
+}
+'''
+'''
+# print(student.get('name'))
+# print(student.get('height',180))
+# print(student.get('height'))
+# print(student.get('age'))
+# student['grade']='高一'
+# student['age']=19
+# print(student)
+# student.pop('gender')#删除指定键值对
+# student.popitem()   #删除最后一个键值对
+# del student['score']#删除指定键值对
+# student.clear()     #清空字典
+# print(student)
+for key in student.keys():
+    print(key,end=' ')
+print()
+for value in student.values():
+    print(value,end=' ')
+print()
+print()
+for k,v in student.items():
+    print(f'{k}:{v}')
+'''
+'''
+score={'张三': 85,'李四':99,'王五':77}
+# if score.get('张三')>score.get('李四') and score.get('张三')>score.get('王五'):
+#     print('张三')
+# elif score.get('李四')>score.get('张三') and score.get('李四')>score.get('王五'):
+#     print('李四')
+# else:
+#     print('王五')
+max_score=max(score.values())
+for name,value in score.items():
+    if value == max_score:
+        print(f'{name}:{value}')
+'''
+'''
+s1={1,4,2,3,3,}
+s2=set([1,2,2,3])
+# print(s2)
+s1.add(5)       #添加一个元素
+s1.remove(2)    #删除指定元素（不存在不报错）
+s1.discard(10)  #删除指定元素（不存在不报错）
+s1.pop()        #随机删除一个元素
+print(s1)
+'''
+'''
+a={1,2,3,4}
+b={3,4,5,6}
+print(a&b)#交集
+print(a|b)#并集
+print(a-b)#差集
+print(a^b)#对称差集（两者不共有的元素）{1，2，5，6}
+'''
+'''
+list=[1,2,3,3,4,4,4,5,5,9,6,7]
+s1=set(list)
+print(s1)
+'''
+'''
+student={
+    'name':'关关',
+    'age':18,
+    'sex':'男',
+    'score':{'数学':100,'语文':99}
+}
+student['name']='guanguan'
+print(student.get('name'))
+for key in student.keys():
+    print(key,end=' ')
+print()
+for value in student.values():
+    print(value,end=' ')
+'''
+'''
+# def add_num(a,b):
+#     return a+b
+#     print(f'两数之和为{a+b}')
+def add_num(a,b):
+    result=a+b
+    print(f'两数之和为{result}')
+add_num(15,89)
+add_num(19,10)
+'''
+'''
+# def greet(name,msg='你好'):
+#     print(f'{msg},{name}!')
+def greet(name,msg='你好'):
+    print(f'{name},{msg}!')
+greet('小明')
+greet('小美','早上好')
+greet(msg='晚上好',name='小刚')
+'''
+# def mutiply(a,b):
+#     return a*b
+# result=mutiply(5,6)
+# print(f'乘积是{result}')
+'''
+def mutiply(a,b):
+    return a*b
+result=mutiply(4,5)
+print(f'乘积是{result}')
+'''
+'''
+count=0
+def add_count():
+    global count
+    count+=1
+    print(f'函数内count：{count}')
+add_count()
+print(f'函数外count:{count}')
+'''
+'''
+count=0
+def add_num():
+    global count
+    count +=1
+    print(f'函数内{count}')
+add_num()
+print(f'函数外{count}')
+'''
+'''
+def text():
+    x=10
+    print(x)
+text()
+# print(x)
+'''
+'''
+def text():
+    x=10
+    print(x)
+text()
+'''
+#定义一个函数，判断输入的数是否为偶数，返回True/False
+'''
+def judge(x):
+    if x%2==0:
+        print(True)
+    else:
+        print(False)
+judge(int(input('请输入一个数字：')))
+'''
+# 写一个函数，接收一个列表，返回列表中所有奇数的和
+'''
+def sum_odd(numbers):
+    total=0
+    for num in numbers:
+        if num%2!=0:
+            total+=num
+    return total
+numbers=[]
+i=int(input('请输入您要的列表的元素数量：'))
+for x in range(0,i):
+    numbers.append(int(input('请输入元素：')))
+print(sum_odd(numbers))
+'''
+'''
+def caculate(a,b,s):
+    if s=='*':
+        return a*b
+    elif s=='+':
+        return a+b
+    elif s=='-':
+        return a-b
+    else:
+        return a/b
+a,b=map(int,input('请输入要算的数字：(用空格分隔)').split( ))
+s=input('请输入运算符：（+ - * /）')
+print(caculate(a,b,s))
+'''
+'''
+def caculate_BMI(height,weight):
+    BMI=weight/(height**2)
+    if BMI<18.5:
+        return f'你的BMI是{BMI:.1f},偏瘦'
+    elif BMI<24:
+        return f'你的BMI是{BMI:.1f},正常'
+    else:
+        return f'你的BMI是{BMI:.1f},偏胖'
+height,weight=map(float,input('请输入您的身高和体重：（用空格隔开）').split())
+print(caculate_BMI(height,weight))
+'''
