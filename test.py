@@ -12,6 +12,8 @@ print(len(L))
 tuple与list
 tuble用小括号（）而list要用中括号【】
 '''
+from os import write
+
 '''
 L=[
     ['Apple','Google','Microsoft'],
@@ -684,3 +686,191 @@ def caculate_BMI(height,weight):
 height,weight=map(float,input('请输入您的身高和体重：（用空格隔开）').split())
 print(caculate_BMI(height,weight))
 '''
+'''
+s='hello,python'
+print(s[0])     #取第一个字符
+print(s[-1])    #取最后一个字符
+print(s[2:6])   #切片：从索引2到5
+print(s[::-1])   #字符串反转
+'''
+'''
+s='hello,python'
+print(s[0])
+print(s[-1])
+print(s[2:6])
+print(s[::-1])  #索引（1）：索引（2）：step
+'''
+'''
+s='hello python,hello world'
+print(s.find('hello'))  #返回首次出现的索引
+print(s.count('hello')) #统计出现次数
+print(s.index('hello')) #找不到会报错，和find区别
+'''
+'''
+s='hello python,hello world'
+# print(s.find('python'))
+# print(s.count('python'))
+# print(s.index('python'))
+# print('hello'.upper())              #全大写
+# print('python'.lower())             #全小写
+# print('hello world,python'.title()) #每个单词首字母大写
+print('hello'.upper())
+print('python'.lower())
+print('python'.title())
+'''
+'''
+# s='  hello ,pthon  '
+# print(s.strip())                #去除两端空白
+# print('abc123'.strip('abc'))    #去除两端指定字符
+# print('abc123abc'.strip('abc'))
+s='  hello world  '
+print(s.strip())
+print('123abc123'.strip('123'))
+'''
+'''
+# s='apple,banana,orange'
+# print(s.split(','))                         #按逗号分隔成列表
+# print(' '.join(['hello','world']))          #用空格拼接链表
+# print(s.replace('apple','grape'))  #替换指定内容
+s='apple,banana,orange'
+print(s.split(' '))
+print(' '.join(s))
+print(s.replace('apple','banana'))
+'''
+'''
+# print('text.txt'.endswith('.txt'))  #判断是否以.txt结尾
+# print('12345'.isdigit())            #判断是否全为数字
+# print('python'.isalpha())           #判断是否全为字母
+print('text.txt'.startswith('text'))
+print('text.txt'.endswith('.txt'))
+print('1234567'.isdigit())
+print('sdhjgal'.isalpha())
+print('s1dhjgal'.isalpha())
+'''
+'''
+user_name=input('请输入您的用户名：（只能包含字母和数字）')
+user_pwd=input('请输入您的密码：（只能包含字母和数字）')
+if len(user_name)<6 or len(user_name)>12:
+    print('用户名长度应在6-12位！')
+elif not user_name.isalnum():#.sialnum()判断是否都是字母或数字
+    print('用户名只能包含数字和字母')
+elif len(user_pwd)<6 or len(user_pwd)>12:
+    print('密码长度应在6-12位')
+elif not (any(c.isdigit() for c in user_pwd) and any(c.isalpha() for c in user_pwd)):
+    print('密码必须同时包含字母和数字')
+else:
+    print('校验通过')
+'''
+'''
+# with open('test.txt','w',encoding='utf-8') as f:
+#     f.write('第一行内容\n')
+#     f.write('第二行内容\n')
+#with open('test.txt','w',encoding='utf-8') as f:
+    f.write('第一行内容\n')
+    f.write('第二行内容\n')
+'''
+'''
+# with open('test.txt','r',encoding='utf-8') as f:
+#     content=f.read()
+#     print(f'全部内容\n{content}')
+#with open('test.txt','r',encoding='utf-8') as f:
+#    content=f.read()
+#    print(f'全部内容如下：\n{content}')
+'''
+'''
+ #with open('test.txt','r',encoding='utf-8') as f:
+ #    f.seek(0)
+ #    lines=f.readlines()
+ #    print('按行读取：',lines)
+#with open('test.txt','r',encoding='utf-8') as f:
+#    f.seek(0)
+#    lines=f.readlines()
+#    print('按列输出',lines)
+'''
+'''
+# with open('test.txt','a',encoding='utf-8') as f:
+#     f.write('追加的第三行内容：\n')
+#with open('test.txt','a',encoding='utf-8') as f:
+#    f.write('追加的第好几行内容\n')
+'''
+'''
+# with open('test.txt','r',encoding='utf-8') as f:
+    content=f.read()
+    print('全部内容如下\n',content)
+'''
+'''
+# import csv
+# data = [
+#     ['姓名','年龄','城市'],
+#     ['张三',18,'北京'],
+#     ['李四',20,'上海'],
+#     ['王五',19,'广州']
+# ]
+# with open('data.csv','w',encoding='utf-8',newline='') as f:
+#     writer=csv.writer(f)
+#     writer.writerows(data)
+# import csv
+# data=[
+#     ['姓名','年龄','城市'],
+#     ['张三','18','北京'],
+#     ['李四','19','上海'],
+#     ['王五','20','深圳']
+# ]
+# with open('data.csv','w',encoding='utf-8',newline='') as f:
+#     writer=csv.writer(f)
+#     writer.writerows(data)
+import csv
+data=[
+    ['姓名','年龄','城市'],
+    ['张三','18','北京'],
+    ['李四','19','上海'],
+    ['王五','20','深圳']
+]
+with open('data.csv','w',encoding='utf-8',newline='') as f:
+    writer=csv.writer(f)
+    writer.writerows(data)
+'''
+# import csv
+# with open('data.csv','r',encoding='utf-8',newline='') as f:
+#     reader=csv.reader(f)
+#     header=next(reader)
+#     print('表头',header)
+#     for row in reader:
+#         print(row)
+# import csv
+# with open('data.csv','r',encoding='utf-8',newline='') as f:
+#     reader=csv.reader(f)
+#     header=next(reader)
+#     print('表头',header)
+#     for row in reader:
+#         print(row)
+# import csv
+# data =[
+#     {'姓名':'张三','年龄':'18','城市':'北京'},
+#     {'姓名':'李四','年龄':'19','城市':'上海'},
+# ]
+# with open('data.csv','w',encoding='utf-8',newline='') as f:
+#     fieldnames=['姓名','年龄','城市']
+#     writer=csv.DictWriter(f,fieldnames=fieldnames)
+#     writer.writeheader()
+#     writer.writerows(data)
+# import csv
+# data=[
+#     {'姓名':'王五','年龄':'20','城市':'深圳'},
+#     {'姓名':'赵六','年龄':'21','城市':'上海'}
+# ]
+# with open('data.csv','w',encoding='utf-8',newline='') as f:
+#     fieldnames=['姓名','年龄','城市']
+#     writer=csv.DictWriter(f,fieldnames=fieldnames)
+#     writer.writeheader()
+#     writer.writerows(data)
+# import csv
+# with open('data.csv','r',encoding='utf-8',newline='') as f:
+#     reader=csv.DictReader(f)
+#     for row in reader:
+#         print(dict(row))
+# import csv
+# with open('data.csv','r',encoding='utf-8',newline='') as f:
+#     reader=csv.DictReader(f)
+#     for row in reader:
+#         print(dict(row))
