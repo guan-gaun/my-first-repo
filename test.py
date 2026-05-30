@@ -874,3 +874,172 @@ with open('data.csv','w',encoding='utf-8',newline='') as f:
 #     reader=csv.DictReader(f)
 #     for row in reader:
 #         print(dict(row))
+'''
+try:
+    #可能出错的代码
+    num=int(input('请输入一个整数：'))
+    print(10/num)
+except:
+    #出错时执行的代码
+    print('出错了！请检查输入是否正确')
+'''
+'''
+try:
+    num=int(input('请输入一个整数：'))
+    print(10/num)
+except:
+    print('出错了！请检查输入的数字是否正确'0
+'''
+'''
+try:
+    num=int(input('请输入一个整数：'))
+    print(10/num)
+except ValueError:
+    print('输入的不是有效的整数：')
+except ZeroDivisionError:
+    print('除数不能为0')
+'''
+'''
+try:
+    num=int(input('请输入一个整数：'))
+    print(10/num)
+except ValueError:
+    print('输入的不是有效的整数')
+except ZeroDivisionError:
+    print('除数不能为0')
+'''
+'''
+try:
+    with open('test.txt','r',encoding='utf-8')as f:
+        content=f.read()
+        print('文件内容：',content)
+except FileNotFoundError:
+    print('错误：文件不存在，请检查路径是否正确')
+'''
+'''
+try:
+    with open('test.txt','r',encoding='utf-8') as f:
+        content=f.read()
+        print('文件内容：',content)
+except FileNotFoundError:
+    print('错误：文件不存在，请检查路径是否正确')
+'''
+'''
+try:
+    num=int(input('请输入一个整数：'))
+    result=10/num
+except (ValueError,ZeroDivisionError)as e:
+    print(f'发生错误：{e}')
+else:
+    print(f'计算结果：{result}')
+finally:
+    print('程序结束，无论是否出错都会执行这句话')
+'''
+'''
+try:
+    num=int(input('请输入一个整数：'))
+    result=10/num
+except (ZeroDivisionError,ValueError) as e:
+    print(f'发生错误：{e}')
+else:
+    print(f'结果是{result}')
+finally:
+    print('程序结束')
+'''
+'''
+def age_check(age):
+    if age<0 or age>120:
+        raise ValueError('年龄必须在0-120岁之间')
+    print(f'年龄：{age}合法')
+
+try:
+    age=int(input('请输入你的年龄：'))
+    age_check(age)
+except ValueError as e:
+    print(f'输入不合法：{e}')
+'''
+'''
+def age_check(age):
+    if age<0 or age>120:
+        raise ValueError('年龄应在0-120岁之间')
+    print(f'年龄{age}合法')
+
+try:
+    age=int(input('请输入您的年龄：'))
+    age_check(age)
+except ValueError as e:
+    print(f'错误：{e}')
+finally:
+    print('程序结束')
+'''
+# import math
+# print(math.pi)
+# print(math.sqrt(16))
+# import math
+# print(math.pi)
+# print(math.sqrt(25))
+# from math import pi,sqrt
+# print(pi)
+# print(sqrt(81))
+# from math import pi,sqrt
+# print(pi)
+# print(sqrt(49))
+# import math as m
+# print(m.pi)
+# print(m.sqrt(4))
+# import math as m
+# print(m.pi)
+# print(m.sqrt(0))
+# from utils import add,sub
+# print(add(2,5))
+# print(sub(6,3))
+# import utils as u
+# print(u.add(2,5))
+# print(u.sub(6,3))
+
+# import random
+# target=random.randint(0,100)
+# print('猜数字游戏（1-100）')
+# while True:
+#     try:
+#         guess=int(input('请输入你的猜测数字：'))
+#         if guess==target:
+#             print('猜对了！')
+#             break
+#         elif guess<target:
+#             print('猜小了')
+#         else:
+#             print('猜大了')
+#     except ValueError:
+#         print('请输入有效的整数！')
+
+# import random
+# target=random.randint(0,10)
+# while True:
+#     try:
+#         guess=int(input('请输入你的猜测：'))
+#         if guess==target:
+#             print('猜对了！')
+#             break
+#         elif guess<target:
+#             print('猜小了')
+#         else:
+#             print('猜大了')
+#     except ValueError:
+#         print('请输入有效的整数！')
+
+# import time as t
+# start=t.time()
+# print('程序开始运行')
+# t.sleep(2)
+# end=t.time()
+# print(f'程序开始时间：{start}')
+# print(f'程序结束时间：{end}')
+# print(f'程序耗时：{end - start:.2f}秒')
+
+# import time as t
+# start=t.time()
+# print('程序开始执行')
+# t.sleep(2)
+# end=t.time()
+# print(f'程序运行耗时{end-start:.2f}秒')
